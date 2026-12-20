@@ -1,0 +1,19 @@
+package com.aditya.txntracker.dto;
+
+import java.util.List;
+import org.springframework.data.domain.Page;
+
+// small wrapper so the JSON shape of a page stays stable
+public record PageResponse<T>(
+        List<T> content,
+        int page,
+        int size,
+        long totalElements,
+        int totalPages
+) {
+
+    public static <T> PageResponse<T> of(Page<T> p) {
+        return new PageResponse<>(p.getContent(), p.getNumber(), p.getSize(),
+                p.getTotalElements(), p.getTotalPages());
+    }
+}
